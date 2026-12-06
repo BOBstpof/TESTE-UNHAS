@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <!-- Configurações básicas de viewport e codificação -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDIO BELLA NAILS — Realçando sua beleza através das unhas</title>
+
+  <!-- Fonte moderna e limpa sem serifas decorativas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN para layout responsivo e utilitários -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            roseSoft: '#fdf7f8',
+            roseBlush: '#f8e8ec',
+            rosePetal: '#f3d8df',
+            nudeWarm: '#e8d5c8',
+            nudeDeep: '#c9a792',
+            goldMetal: '#c5a059',
+            goldBright: '#d4af37',
+            inkCharcoal: '#2d2326',
+            inkMuted: '#6e5c62',
+          },
+          boxShadow: {
+            card: '0 14px 36px -12px rgba(156, 113, 122, 0.14)',
+            goldGlow: '0 10px 26px -8px rgba(197, 160, 89, 0.36)',
+            softBtn: '0 8px 22px -10px rgba(45, 35, 38, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Garantia absoluta contra barra de rolagem horizontal em dispositivos móveis */
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #fdf7f8;
+      color: #2d2326;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fundo editorial sutil combinando rosa-claro, branco e nude */
+    .studio-backdrop {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(248, 232, 236, 0.95) 0%, transparent 48%),
+        radial-gradient(circle at 90% 18%, rgba(232, 213, 200, 0.65) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(248, 232, 236, 0.75) 0%, transparent 55%),
+        linear-gradient(180deg, #fdf7f8 0%, #fffdfd 50%, #fbf3f5 100%);
+    }
+
+    /* Borda e brilho dourado metálico elegante */
+    .gold-ring {
+      background: linear-gradient(135deg, #e7cf96 0%, #c5a059 45%, #f0deb0 75%, #b38b42 100%);
+      padding: 3px;
+    }
+
+    .gold-border-subtle {
+      border-color: rgba(197, 160, 89, 0.36);
+    }
+
+    /* Botão principal dourado/nude premium */
+    .btn-gold-primary {
+      background: linear-gradient(135deg, #cfa85e 0%, #b98f45 55%, #d6b46e 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 26px -8px rgba(185, 143, 69, 0.45);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease;
+    }
+
+    .btn-gold-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -8px rgba(185, 143, 69, 0.55);
+      filter: brightness(1.03);
+    }
+
+    .btn-gold-primary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /* Botões secundários elegantes em branco/nude com detalhe dourado */
+    .btn-studio-secondary {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      color: #2d2326;
+      box-shadow: 0 8px 20px -10px rgba(110, 92, 98, 0.16);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+
+    .btn-studio-secondary:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      border-color: rgba(197, 160, 89, 0.72);
+      box-shadow: 0 12px 24px -10px rgba(197, 160, 89, 0.24);
+    }
+
+    .btn-studio-secondary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /* Animação suave de entrada fade-up */
+    @keyframes fadeUpSmooth {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Acordeão suave para a tabela de preços */
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-panel.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Cartão da galeria com zoom suave */
+    .gallery-card img {
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Miniatura de referência na tabela de preços */
+    .service-thumb {
+      transition: transform 0.3s ease, border-color 0.25s ease;
+    }
+
+    .service-row:hover .service-thumb {
+      transform: scale(1.05);
+      border-color: rgba(197, 160, 89, 0.75);
+    }
+
+    /* Modais com transição suave */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="studio-backdrop min-h-screen antialiased selection:bg-rosePetal selection:text-inkCharcoal">
+  <!-- Contêiner principal centralizado com largura ideal para mobile-first e leitura confortável no desktop -->
+  <main class="mx-auto w-full max-w-md px-4 pt-8 pb-10 sm:max-w-lg sm:px-6 sm:pt-12">
+
+    <!-- =========================================================
+         SEÇÃO 1, 2 e 3: PERFIL, NOME DO ESTÚDIO E DESCRIÇÃO
+    ========================================================== -->
+    <header class="reveal-item flex flex-col items-center text-center">
+      <!-- Foto de perfil circular com moldura dourada fina e brilho sutil -->
+      <div class="relative mb-4">
+        <div class="gold-ring h-28 w-28 rounded-full shadow-goldGlow sm:h-32 sm:w-32">
+          <div class="h-full w-full overflow-hidden rounded-full bg-white p-0.5">
+            <img
+              id="profilePhoto"
+              src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80"
+              onerror="this.onerror=null; this.src='https://placehold.co/400x400/f8e8ec/8c6443?text=BELLA+NAILS';"
+              alt="Foto de perfil profissional do STUDIO BELLA NAILS — unhas elegantes em tons nude e rosa"
+              loading="eager"
+              class="h-full w-full rounded-full object-cover"
+            />
+          </div>
+        </div>
+
+        <!-- Brilho dourado decorativo discreto -->
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border border-goldMetal/50 bg-white text-goldMetal shadow-sm"
+          title="Atendimento exclusivo"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.35 6.85L21.5 11l-7.15 2.15L12 20l-2.35-6.85L2.5 11l7.15-2.15L12 2z" />
+          </svg>
+        </span>
+      </div>
+
+      <!-- Selo discreto de atendimento com hora marcada -->
+      <div class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-goldMetal/35 bg-white/90 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-inkMuted uppercase shadow-xs">
+        <span class="h-1.5 w-1.5 rounded-full bg-goldMetal"></span>
+        <span>Atendimento com hora marcada</span>
+      </div>
+
+      <!-- Nome em destaque: STUDIO BELLA NAILS -->
+      <h1 class="text-2xl font-bold tracking-[0.14em] text-inkCharcoal sm:text-[28px]">
+        STUDIO BELLA NAILS
+      </h1>
+
+      <!-- Linha divisória dourada sutil -->
+      <div class="my-2.5 flex items-center justify-center gap-2" aria-hidden="true">
+        <span class="h-[1px] w-8 bg-gradient-to-r from-transparent to-goldMetal/70"></span>
+        <span class="h-1.5 w-1.5 rotate-45 border border-goldMetal bg-nudeWarm"></span>
+        <span class="h-[1px] w-8 bg-gradient-to-l from-transparent to-goldMetal/70"></span>
+      </div>
+
+      <!-- Descrição exata solicitada -->
+      <p class="max-w-xs text-sm font-medium leading-relaxed text-inkMuted sm:max-w-sm sm:text-[15px]">
+        Realçando sua beleza através das unhas
+      </p>
+    </header>
+
+    <!-- =========================================================
+         SEÇÃO 4 a 7: BOTÕES PRINCIPAIS DE AÇÃO (LINK NA BIO)
+    ========================================================== -->
+    <section aria-label="Links principais" class="reveal-item mt-7 flex flex-col gap-3.5">
+      <!-- 4. Botão principal: AGENDAR PELO WHATSAPP -->
+      <button
+        type="button"
+        id="btnOpenBooking"
+        class="btn-gold-primary group flex min-h-[58px] w-full items-center justify-between rounded-2xl px-5 py-3.5 text-left font-semibold tracking-wide focus:outline-none focus:ring-2 focus:ring-goldMetal/60"
+      >
+        <span class="flex items-center gap-3.5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20 text-white backdrop-blur-xs">
+            <!-- Ícone WhatsApp -->
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.42zM12.05 21.82a9.88 9.88 0 01-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+            </svg>
+          </span>
+          <span>
+            <span class="block text-sm font-bold tracking-[0.06em] uppercase sm:text-[15px]">
+              AGENDAR PELO WHATSAPP
+            </span>
+            <span class="block text-xs font-normal text-white/90">
+              Escolha serviço, dia e horário em segundos
+            </span>
+          </span>
+        </span>
+        <svg class="h-5 w-5 shrink-0 text-white/90 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- 5. Botão: CONHEÇA MEUS TRABALHOS -->
+      <a
+        href="#galeria-unhas"
+        id="btnWorks"
+        class="btn-studio-secondary group flex min-h-[54px] w-full items-center justify-between rounded-2xl px-5 py-3 text-left font-semibold focus:outline-none focus:ring-2 focus:ring-goldMetal/50"
+      >
+        <span class="flex items-center gap-3.5">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-goldMetal/30 bg-roseBlush text-goldMetal">
+            <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+          </span>
+          <span class="text-xs font-bold tracking-[0.07em] text-inkCharcoal uppercase sm:text-sm">
+            CONHEÇA MEUS TRABALHOS
+          </span>
+        </span>
+        <svg class="h-4 w-4 shrink-0 text-goldMetal transition-transform duration-200 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+
+      <!-- 6. Botão: TABELA DE PREÇOS -->
+      <button
+        type="button"
+        id="btnTogglePrices"
+        aria-expanded="false"
+        aria-controls="pricesAccordion"
+        class="btn-studio-secondary group flex min-h-[54px] w-full items-center justify-between rounded-2xl px-5 py-3 text-left font-semibold focus:outline-none focus:ring-2 focus:ring-goldMetal/50"
+      >
+        <span class="flex items-center gap-3.5">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-goldMetal/30 bg-nudeWarm/60 text-goldMetal">
+            <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+            </svg>
+          </span>
+          <span class="text-xs font-bold tracking-[0.07em] text-inkCharcoal uppercase sm:text-sm">
+            TABELA DE PREÇOS
+          </span>
+        </span>
+        <svg id="pricesChevron" class="h-4 w-4 shrink-0 text-goldMetal transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <!-- Seção expansível da Tabela de Preços -->
+      <div id="pricesAccordion" class="accordion-panel">
+        <div class="accordion-inner">
+          <div class="mt-1 rounded-3xl border border-goldMetal/35 bg-white/95 p-4 shadow-card sm:p-5">
+            <div class="mb-3.5 flex items-center justify-between border-b border-rosePetal pb-2.5">
+              <div>
+                <h2 class="text-sm font-bold tracking-wide text-inkCharcoal uppercase">
+                  Menu de Serviços
+                </h2>
+                <p class="text-xs text-inkMuted">
+                  Veja a referência de cada estilo e toque para agendar
+                </p>
+              </div>
+              <span class="rounded-full bg-roseBlush px-2.5 py-1 text-[11px] font-semibold text-goldMetal">
+                Dourado &amp; Nude
+              </span>
+            </div>
+
+            <!-- Lista de serviços renderizada dinamicamente pelo JS para facilitar manutenção -->
+            <div id="servicesList" class="divide-y divide-roseBlush"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Botão: NOSSO INSTAGRAM -->
+      <a
+        href="https://instagram.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        id="btnInstagram"
+        class="btn-studio-secondary group flex min-h-[54px] w-full items-center justify-between rounded-2xl px-5 py-3 text-left font-semibold focus:outline-none focus:ring-2 focus:ring-goldMetal/50"
+      >
+        <span class="flex items-center gap-3.5">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-goldMetal/30 bg-roseBlush text-goldMetal">
+            <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </span>
+          <span class="text-xs font-bold tracking-[0.07em] text-inkCharcoal uppercase sm:text-sm">
+            NOSSO INSTAGRAM
+          </span>
+        </span>
+        <svg class="h-4 w-4 shrink-0 text-goldMetal transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 8: GALERIA COM FOTOS DE UNHAS
+    ========================================================== -->
+    <section id="galeria-unhas" aria-labelledby="galleryTitle" class="reveal-item mt-9">
+      <div class="mb-4 flex items-end justify-between">
+        <div>
+          <span class="text-[11px] font-semibold tracking-[0.14em] text-goldMetal uppercase">
+            Portfólio
+          </span>
+          <h2 id="galleryTitle" class="text-lg font-bold text-inkCharcoal">
+            Trabalhos Recentes
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-inkMuted">
+          Toque para ampliar
+        </span>
+      </div>
+
+      <!-- Grade mobile-first de 2 colunas com espaçamento harmônico e bordas arredondadas -->
+      <div id="galleryGrid" class="grid grid-cols-2 gap-3.5 sm:gap-4"></div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 9: ENDEREÇO DO ESTÚDIO
+    ========================================================== -->
+    <section aria-labelledby="addressTitle" class="reveal-item mt-9">
+      <div class="rounded-3xl border border-goldMetal/35 bg-white/95 p-5 shadow-card">
+        <div class="flex items-start gap-3.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-goldMetal/35 bg-roseBlush text-goldMetal">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.15-7-11.5a7 7 0 1114 0C19 14.85 12 21 12 21z" />
+              <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[11px] font-semibold tracking-[0.14em] text-goldMetal uppercase">
+              Localização do Estúdio
+            </span>
+            <h2 id="addressTitle" class="mt-0.5 text-base font-bold text-inkCharcoal">
+              STUDIO BELLA NAILS
+            </h2>
+            <p id="studioAddressText" class="mt-1 text-sm leading-relaxed text-inkMuted">
+              Av. Guararapes, 245 — Centro, Petrolina - PE
+            </p>
+            <p class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-nudeWarm/45 px-3 py-1 text-xs font-medium text-inkCharcoal">
+              <span class="h-1.5 w-1.5 rounded-full bg-goldMetal"></span>
+              <span>Terça a Sábado • 09h às 19h</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Ações rápidas: abrir no mapa e copiar endereço -->
+        <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <a
+            id="btnOpenMap"
+            href="https://www.google.com/maps/search/?api=1&query=Av.+Guararapes,+245,+Centro,+Petrolina+-+PE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-goldMetal/45 bg-roseSoft px-3.5 py-2 text-xs font-bold tracking-wide text-inkCharcoal transition hover:bg-roseBlush"
+          >
+            <svg class="h-4 w-4 text-goldMetal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            <span>ABRIR NO MAPA</span>
+          </a>
+
+          <button
+            type="button"
+            id="btnCopyAddress"
+            class="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-nudeDeep/50 bg-nudeWarm/35 px-3.5 py-2 text-xs font-bold tracking-wide text-inkCharcoal transition hover:bg-nudeWarm/60"
+          >
+            <svg class="h-4 w-4 text-goldMetal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <span id="copyAddressLabel">COPIAR ENDEREÇO</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 10: RODAPÉ COM FRASE DELICADA E CRÉDITOS DISCRETOS
+    ========================================================== -->
+    <footer class="reveal-item mt-9 border-t border-goldMetal/25 pt-6 text-center">
+      <p class="mx-auto max-w-xs text-xs font-medium italic leading-relaxed text-inkMuted sm:max-w-sm sm:text-[13px]">
+        “Cada detalhe importa quando o cuidado é feito com amor e precisão.”
+      </p>
+      <p class="mt-3 text-[11px] font-medium tracking-wider text-inkMuted/80 uppercase">
+        © <span id="currentYear">2026</span> STUDIO BELLA NAILS • Todos os direitos reservados
+      </p>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: AGENDAMENTO RÁPIDO VIA WHATSAPP
+  ========================================================== -->
+  <div
+    id="bookingModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-inkCharcoal/55 p-4 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bookingModalTitle"
+  >
+    <div class="modal-box relative w-full max-w-md rounded-3xl border border-goldMetal/45 bg-white p-5 shadow-2xl sm:p-6">
+      <div class="flex items-start justify-between gap-3 border-b border-rosePetal pb-3.5">
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.14em] text-goldMetal uppercase">
+            WhatsApp Direto
+          </span>
+          <h3 id="bookingModalTitle" class="text-lg font-bold text-inkCharcoal">
+            Agendar Horário
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="btnCloseBooking"
+          aria-label="Fechar modal de agendamento"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-rosePetal bg-roseSoft text-inkMuted transition hover:bg-roseBlush hover:text-inkCharcoal"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="bookingForm" class="mt-4 space-y-3.5">
+        <div>
+          <label for="clientName" class="mb-1 block text-xs font-semibold text-inkCharcoal">
+            Seu nome
+          </label>
+          <input
+            type="text"
+            id="clientName"
+            placeholder="Ex.: Mariana Silva"
+            class="w-full rounded-xl border border-nudeDeep/50 bg-roseSoft/50 px-3.5 py-2.5 text-sm text-inkCharcoal placeholder:text-inkMuted/60 focus:border-goldMetal focus:bg-white focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="bookingService" class="mb-1 block text-xs font-semibold text-inkCharcoal">
+            Serviço desejado
+          </label>
+          <select
+            id="bookingService"
+            class="w-full rounded-xl border border-nudeDeep/50 bg-roseSoft/50 px-3.5 py-2.5 text-sm text-inkCharcoal focus:border-goldMetal focus:bg-white focus:outline-none"
+          ></select>
+        </div>
+
+        <div>
+          <label for="bookingPeriod" class="mb-1 block text-xs font-semibold text-inkCharcoal">
+            Preferência de dia ou período
+          </label>
+          <input
+            type="text"
+            id="bookingPeriod"
+            placeholder="Ex.: Quinta-feira à tarde"
+            class="w-full rounded-xl border border-nudeDeep/50 bg-roseSoft/50 px-3.5 py-2.5 text-sm text-inkCharcoal placeholder:text-inkMuted/60 focus:border-goldMetal focus:bg-white focus:outline-none"
+          />
+        </div>
+
+        <div class="pt-1 flex flex-col gap-2.5">
+          <button
+            type="submit"
+            class="btn-gold-primary flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-[0.07em] uppercase sm:text-sm"
+          >
+            <span>ENVIAR MENSAGEM NO WHATSAPP</span>
+          </button>
+
+          <a
+            id="directWhatsappLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-[42px] w-full items-center justify-center rounded-xl border border-goldMetal/35 bg-roseSoft px-4 py-2 text-xs font-semibold text-inkMuted transition hover:bg-roseBlush hover:text-inkCharcoal"
+          >
+            Ou abrir conversa rápida sem preencher
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: LIGHTBOX / DETALHES DO TRABALHO NA GALERIA
+  ========================================================== -->
+  <div
+    id="lightboxModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-inkCharcoal/65 p-4 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div class="modal-box relative w-full max-w-md overflow-hidden rounded-3xl border border-goldMetal/45 bg-white shadow-2xl">
+      <button
+        type="button"
+        id="btnCloseLightbox"
+        aria-label="Fechar visualização ampliada"
+        class="absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-inkCharcoal/60 text-white backdrop-blur-xs transition hover:bg-inkCharcoal/80"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="aspect-square w-full overflow-hidden bg-roseBlush">
+        <img
+          id="lightboxImage"
+          src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85"
+          onerror="this.onerror=null; this.src='https://placehold.co/700x700/f8e8ec/8c6443?text=Nail+Art';"
+          alt="Visualização ampliada do trabalho de unhas"
+          class="h-full w-full object-cover"
+        />
+      </div>
+
+      <div class="p-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="lightboxBadge" class="rounded-full bg-roseBlush px-3 py-1 text-[11px] font-bold tracking-wider text-goldMetal uppercase">
+            Procedimento
+          </span>
+          <span id="lightboxDuration" class="text-xs font-medium text-inkMuted">
+            Duração aprox.
+          </span>
+        </div>
+
+        <h3 id="lightboxTitle" class="mt-2.5 text-lg font-bold text-inkCharcoal"></h3>
+        <p id="lightboxDescription" class="mt-1.5 text-sm leading-relaxed text-inkMuted"></p>
+
+        <button
+          type="button"
+          id="btnBookSimilar"
+          class="btn-gold-primary mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-[0.07em] uppercase sm:text-sm"
+        >
+          <span>AGENDAR ESSE ESTILO NO WHATSAPP</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificação discreta na base da tela (substitui alert()) -->
+  <div
+    id="toastNotice"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-goldMetal/50 bg-inkCharcoal px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-all duration-300"
+  >
+    Endereço copiado!
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT EMBUTIDO: DADOS, INTERATIVIDADE E ANIMAÇÕES
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. CONFIGURAÇÕES DO ESTÚDIO E DADOS DE SERVIÇOS / GALERIA
+      ------------------------------------------------------- */
+      const STUDIO_CONFIG = {
+        name: 'STUDIO BELLA NAILS',
+        whatsappNumber: '5587999999999',
+        instagramUrl: 'https://instagram.com',
+        address: 'Av. Guararapes, 245 — Centro, Petrolina - PE',
+        mapQuery: 'Av. Guararapes, 245, Centro, Petrolina - PE',
+      };
+
+      /* Tabela de preços ilustrativa e editável com imagem de referência por serviço */
+      const SERVICES_DATA = [
+        {
+          id: 'alongamento-gel',
+          name: 'Alongamento em Gel (Formato Amendoado / Bailarina)',
+          subtitle: 'Estrutura resistente, naturalidade e acabamento polido',
+          price: 'R$ 135,00',
+          thumb: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=240&q=80',
+          thumbFallback: 'https://placehold.co/160x160/f8e8ec/8c6443?text=Gel',
+        },
+        {
+          id: 'banho-de-gel',
+          name: 'Blindagem / Banho de Gel',
+          subtitle: 'Fortalecimento da unha natural com brilho espelhado',
+          price: 'R$ 85,00',
+          thumb: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=240&q=80',
+          thumbFallback: 'https://placehold.co/160x160/e8d5c8/8c6443?text=Blindagem',
+        },
+        {
+          id: 'esmaltação-gel',
+          name: 'Esmaltação em Gel (Tons Nude, Rosa ou Francesinha)',
+          subtitle: 'Secagem instantânea e longa duração sem lascas',
+          price: 'R$ 70,00',
+          thumb: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=240&q=80',
+          thumbFallback: 'https://placehold.co/160x160/f3d8df/835a44?text=Gel+Nude',
+        },
+        {
+          id: 'manicure-classica',
+          name: 'Manicure Tradicional com Cutilagem Delicada',
+          subtitle: 'Acabamento preciso e hidratação com óleo nutritivo',
+          price: 'R$ 45,00',
+          thumb: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=240&q=80',
+          thumbFallback: 'https://placehold.co/160x160/fdf7f8/8c6443?text=Manicure',
+        },
+        {
+          id: 'spa-dos-pes',
+          name: 'Spa dos Pés & Pedicure Completa',
+          subtitle: 'Esfoliação suave, cutilagem, esmaltação e massagem',
+          price: 'R$ 65,00',
+          thumb: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=240&q=80',
+          thumbFallback: 'https://placehold.co/160x160/e8d5c8/7d5836?text=Spa+Pes',
+        },
+      ];
+
+      /* Trabalhos exibidos na galeria com fotos detalhadas e legendas claras */
+      const GALLERY_ITEMS = [
+        {
+          id: 'work-1',
+          title: 'Alongamento Amendoado Nude',
+          caption: 'Formato amendoado em tom nude rosado com brilho espelhado.',
+          category: 'Alongamento em Gel',
+          duration: 'Aprox. 2h',
+          description:
+            'Alongamento em gel com curvatura delicada e acabamento nude rosado translúcido, ideal para alongar visualmente os dedos com elegância.',
+          image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/600x600/f8e8ec/8c6443?text=Amendoado+Nude',
+        },
+        {
+          id: 'work-2',
+          title: 'Francesinha Elegante',
+          caption: 'Clássico atemporal com acabamento limpo e sofisticado.',
+          category: 'Francesinha & Nail Art',
+          duration: 'Aprox. 1h30',
+          description:
+            'Francesinha refinada sobre base suave em tom rosa-nude, trazendo leveza, delicadeza e toque dourado-clássico para o dia a dia ou eventos.',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/600x600/e8d5c8/7d5836?text=Francesinha+Elegante',
+        },
+        {
+          id: 'work-3',
+          title: 'Esmaltação em Gel Nude & Rosa',
+          caption: 'Tons rosa-claro e nude com alta durabilidade e brilho.',
+          category: 'Esmaltação em Gel',
+          duration: 'Aprox. 1h15',
+          description:
+            'Esmaltação em gel com acabamento uniforme em paleta nude e rosa-claro, garantindo brilho intenso por semanas sem descascar.',
+          image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/600x600/f3d8df/835a44?text=Esmaltacao+Nude+Rosa',
+        },
+        {
+          id: 'work-4',
+          title: 'Nail Art Delicada & Cuidado',
+          caption: 'Detalhes sutis e cutilagem precisa com acabamento impecável.',
+          category: 'Nail Art Delicada',
+          duration: 'Aprox. 1h20',
+          description:
+            'Composição delicada com foco em acabamento suave, cutículas bem cuidadas e estética feminina refinada para valorizar as mãos.',
+          image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/600x600/fdf7f8/8c6443?text=Nail+Art+Delicada',
+        },
+      ];
+
+      /* -------------------------------------------------------
+         2. REFERÊNCIAS DO DOM E UTILITÁRIOS
+      ------------------------------------------------------- */
+      const servicesListEl = document.getElementById('servicesList');
+      const galleryGridEl = document.getElementById('galleryGrid');
+      const bookingServiceSelect = document.getElementById('bookingService');
+      const directWhatsappLink = document.getElementById('directWhatsappLink');
+
+      const bookingModal = document.getElementById('bookingModal');
+      const lightboxModal = document.getElementById('lightboxModal');
+      const toastNotice = document.getElementById('toastNotice');
+
+      let activeLightboxService = SERVICES_DATA[0].name;
+      let toastTimer = null;
+
+      /**
+       * Exibe uma notificação discreta na parte inferior da tela.
+       */
+      function showToast(message) {
+        if (!toastNotice) return;
+        toastNotice.textContent = message;
+        toastNotice.classList.remove('opacity-0', 'translate-y-4');
+        toastNotice.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastNotice.classList.remove('opacity-100', 'translate-y-0');
+          toastNotice.classList.add('opacity-0', 'translate-y-4');
+        }, 2400);
+      }
+
+      /**
+       * Monta URL oficial do WhatsApp com mensagem codificada.
+       */
+      function buildWhatsappUrl(message) {
+        const cleanPhone = STUDIO_CONFIG.whatsappNumber.replace(/\D/g, '');
+        return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+      }
+
+      /* -------------------------------------------------------
+         3. RENDERIZAÇÃO DA TABELA DE PREÇOS E GALERIA
+      ------------------------------------------------------- */
+      function renderServices() {
+        if (!servicesListEl || !bookingServiceSelect) return;
+
+        servicesListEl.innerHTML = '';
+        bookingServiceSelect.innerHTML = '';
+
+        SERVICES_DATA.forEach((service) => {
+          // Item visual na tabela expansível com miniatura ilustrativa à esquerda
+          const row = document.createElement('div');
+          row.className = 'service-row flex items-center gap-3 py-3 first:pt-1 last:pb-1';
+
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className =
+            'service-thumb h-13 w-13 shrink-0 overflow-hidden rounded-xl border border-goldMetal/35 bg-roseBlush sm:h-14 sm:w-14';
+
+          const thumbImg = document.createElement('img');
+          thumbImg.src = service.thumb;
+          thumbImg.alt = `Referência visual de ${service.name}`;
+          thumbImg.loading = 'lazy';
+          thumbImg.className = 'h-full w-full object-cover';
+          thumbImg.onerror = function () {
+            this.onerror = null;
+            this.src = service.thumbFallback;
+          };
+          thumbWrap.appendChild(thumbImg);
+
+          const infoDiv = document.createElement('div');
+          infoDiv.className = 'min-w-0 flex-1';
+
+          const titleEl = document.createElement('p');
+          titleEl.className = 'text-xs font-bold leading-snug text-inkCharcoal sm:text-sm';
+          titleEl.textContent = service.name;
+
+          const subEl = document.createElement('p');
+          subEl.className = 'mt-0.5 text-[11px] leading-snug text-inkMuted';
+          subEl.textContent = service.subtitle;
+
+          infoDiv.appendChild(titleEl);
+          infoDiv.appendChild(subEl);
+
+          const actionDiv = document.createElement('div');
+          actionDiv.className = 'flex shrink-0 flex-col items-end gap-1.5';
+
+          const priceBadge = document.createElement('span');
+          priceBadge.className = 'text-xs font-bold text-goldMetal sm:text-sm';
+          priceBadge.textContent = service.price;
+
+          const bookBtn = document.createElement('button');
+          bookBtn.type = 'button';
+          bookBtn.className =
+            'rounded-lg border border-goldMetal/45 bg-roseSoft px-2.5 py-1 text-[10px] font-bold tracking-wide text-inkCharcoal uppercase transition hover:bg-goldMetal hover:text-white';
+          bookBtn.textContent = 'Agendar';
+          bookBtn.addEventListener('click', () => {
+            openBookingModal(service.name);
+          });
+
+          actionDiv.appendChild(priceBadge);
+          actionDiv.appendChild(bookBtn);
+
+          row.appendChild(thumbWrap);
+          row.appendChild(infoDiv);
+          row.appendChild(actionDiv);
+          servicesListEl.appendChild(row);
+
+          // Opção correspondente no select do modal de agendamento
+          const option = document.createElement('option');
+          option.value = service.name;
+          option.textContent = `${service.name} (${service.price})`;
+          bookingServiceSelect.appendChild(option);
+        });
+      }
+
+      function renderGallery() {
+        if (!galleryGridEl) return;
+
+        galleryGridEl.innerHTML = '';
+
+        GALLERY_ITEMS.forEach((item) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className =
+            'gallery-card group relative aspect-square w-full overflow-hidden rounded-2xl border border-goldMetal/35 bg-white text-left shadow-card focus:outline-none focus:ring-2 focus:ring-goldMetal/60';
+          card.setAttribute('aria-label', `Ver detalhes de ${item.title}`);
+
+          const img = document.createElement('img');
+          img.src = item.image;
+          img.alt = item.title;
+          img.loading = 'lazy';
+          img.className = 'h-full w-full object-cover';
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = item.fallback;
+          };
+
+          // Sobreposição limpa na base com legenda clara do trabalho
+          const overlay = document.createElement('div');
+          overlay.className =
+            'absolute inset-x-0 bottom-0 bg-gradient-to-t from-inkCharcoal/85 via-inkCharcoal/45 to-transparent p-3 pt-9 text-white';
+
+          const categorySpan = document.createElement('span');
+          categorySpan.className = 'block text-[10px] font-semibold tracking-wider text-nudeWarm uppercase';
+          categorySpan.textContent = item.category;
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'mt-0.5 block text-xs font-bold leading-tight text-white';
+          titleSpan.textContent = item.title;
+
+          const captionSpan = document.createElement('span');
+          captionSpan.className = 'mt-1 block text-[10px] leading-snug text-white/90 line-clamp-2';
+          captionSpan.textContent = item.caption;
+
+          overlay.appendChild(categorySpan);
+          overlay.appendChild(titleSpan);
+          overlay.appendChild(captionSpan);
+
+          card.appendChild(img);
+          card.appendChild(overlay);
+
+          card.addEventListener('click', () => openLightbox(item));
+          galleryGridEl.appendChild(card);
+        });
+      }
+
+      /* -------------------------------------------------------
+         4. CONTROLE DOS MODAIS (AGENDAMENTO E LIGHTBOX)
+      ------------------------------------------------------- */
+      function openBookingModal(preselectedService) {
+        if (!bookingModal) return;
+
+        if (preselectedService && bookingServiceSelect) {
+          const matchingOption = Array.from(bookingServiceSelect.options).find(
+            (opt) => opt.value === preselectedService
+          );
+          if (matchingOption) {
+            bookingServiceSelect.value = preselectedService;
+          }
+        }
+
+        if (directWhatsappLink) {
+          directWhatsappLink.href = buildWhatsappUrl(
+            `Olá! Vim pelo Bio Site do ${STUDIO_CONFIG.name} e gostaria de agendar um horário.`
+          );
+        }
+
+        bookingModal.classList.add('is-open');
+      }
+
+      function closeBookingModal() {
+        if (!bookingModal) return;
+        bookingModal.classList.remove('is-open');
+      }
+
+      function openLightbox(item) {
+        if (!lightboxModal) return;
+
+        const imgEl = document.getElementById('lightboxImage');
+        const badgeEl = document.getElementById('lightboxBadge');
+        const durationEl = document.getElementById('lightboxDuration');
+        const titleEl = document.getElementById('lightboxTitle');
+        const descEl = document.getElementById('lightboxDescription');
+
+        if (imgEl) {
+          imgEl.src = item.image;
+          imgEl.alt = item.title;
+          imgEl.onerror = function () {
+            this.onerror = null;
+            this.src = item.fallback;
+          };
+        }
+        if (badgeEl) badgeEl.textContent = item.category;
+        if (durationEl) durationEl.textContent = item.duration;
+        if (titleEl) titleEl.textContent = item.title;
+        if (descEl) descEl.textContent = item.description;
+
+        activeLightboxService = item.title;
+        lightboxModal.classList.add('is-open');
+      }
+
+      function closeLightbox() {
+        if (!lightboxModal) return;
+        lightboxModal.classList.remove('is-open');
+      }
+
+      /* -------------------------------------------------------
+         5. EVENTOS DE INTERAÇÃO E ACESSIBILIDADE
+      ------------------------------------------------------- */
+      function bindEvents() {
+        // Abrir modal de agendamento
+        const btnOpenBooking = document.getElementById('btnOpenBooking');
+        const btnCloseBooking = document.getElementById('btnCloseBooking');
+        const bookingForm = document.getElementById('bookingForm');
+
+        if (btnOpenBooking) {
+          btnOpenBooking.addEventListener('click', () => openBookingModal());
+        }
+        if (btnCloseBooking) {
+          btnCloseBooking.addEventListener('click', closeBookingModal);
+        }
+        if (bookingModal) {
+          bookingModal.addEventListener('click', (e) => {
+            if (e.target === bookingModal) closeBookingModal();
+          });
+        }
+
+        // Envio do formulário de agendamento para o WhatsApp
+        if (bookingForm) {
+          bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            try {
+              const nameInput = document.getElementById('clientName');
+              const periodInput = document.getElementById('bookingPeriod');
+
+              const clientName = nameInput ? nameInput.value.trim() : '';
+              const service = bookingServiceSelect ? bookingServiceSelect.value : 'Atendimento';
+              const period = periodInput ? periodInput.value.trim() : '';
+
+              let msg = `Olá, *${STUDIO_CONFIG.name}*!`;
+              if (clientName) msg += ` Meu nome é *${clientName}*.`;
+              msg += ` Gostaria de agendar: *${service}*.`;
+              if (period) msg += ` Preferência: *${period}*.`;
+
+              const waUrl = buildWhatsappUrl(msg);
+              window.open(waUrl, '_blank', 'noopener,noreferrer');
+              closeBookingModal();
+              showToast('Abrindo WhatsApp para agendamento...');
+            } catch (err) {
+              showToast('Não foi possível abrir o WhatsApp. Tente novamente.');
+            }
+          });
+        }
+
+        // Acordeão da Tabela de Preços
+        const btnTogglePrices = document.getElementById('btnTogglePrices');
+        const pricesAccordion = document.getElementById('pricesAccordion');
+        const pricesChevron = document.getElementById('pricesChevron');
+
+        if (btnTogglePrices && pricesAccordion) {
+          btnTogglePrices.addEventListener('click', () => {
+            const isExpanded = btnTogglePrices.getAttribute('aria-expanded') === 'true';
+            const nextState = !isExpanded;
+            btnTogglePrices.setAttribute('aria-expanded', String(nextState));
+            pricesAccordion.classList.toggle('is-open', nextState);
+            if (pricesChevron) {
+              pricesChevron.style.transform = nextState ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+          });
+        }
+
+        // Lightbox da galeria
+        const btnCloseLightbox = document.getElementById('btnCloseLightbox');
+        const btnBookSimilar = document.getElementById('btnBookSimilar');
+
+        if (btnCloseLightbox) {
+          btnCloseLightbox.addEventListener('click', closeLightbox);
+        }
+        if (lightboxModal) {
+          lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+          });
+        }
+        if (btnBookSimilar) {
+          btnBookSimilar.addEventListener('click', () => {
+            const styleToBook = activeLightboxService;
+            closeLightbox();
+            openBookingModal();
+            const customMsg = `Olá, *${STUDIO_CONFIG.name}*! Vi o trabalho *"${styleToBook}"* na galeria e gostaria de agendar algo semelhante.`;
+            if (directWhatsappLink) {
+              directWhatsappLink.href = buildWhatsappUrl(customMsg);
+            }
+          });
+        }
+
+        // Copiar endereço do estúdio
+        const btnCopyAddress = document.getElementById('btnCopyAddress');
+        const copyAddressLabel = document.getElementById('copyAddressLabel');
+
+        if (btnCopyAddress) {
+          btnCopyAddress.addEventListener('click', () => {
+            try {
+              const tempInput = document.createElement('input');
+              tempInput.value = STUDIO_CONFIG.address;
+              document.body.appendChild(tempInput);
+              tempInput.select();
+              tempInput.setSelectionRange(0, 99999);
+              document.execCommand('copy');
+              document.body.removeChild(tempInput);
+
+              if (copyAddressLabel) {
+                copyAddressLabel.textContent = 'ENDEREÇO COPIADO';
+                setTimeout(() => {
+                  copyAddressLabel.textContent = 'COPIAR ENDEREÇO';
+                }, 2200);
+              }
+              showToast('Endereço copiado com sucesso!');
+            } catch (err) {
+              showToast('Toque e segure o endereço para copiar.');
+            }
+          });
+        }
+
+        // Fechar modais com tecla ESC
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeBookingModal();
+            closeLightbox();
+          }
+        });
+      }
+
+      /* -------------------------------------------------------
+         6. ANIMAÇÕES SUAVES DE ENTRADA (INTERSECTION OBSERVER)
+      ------------------------------------------------------- */
+      function initRevealAnimations() {
+        const items = document.querySelectorAll('.reveal-item');
+        if (!items.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry, idx) => {
+              if (entry.isIntersecting) {
+                setTimeout(() => {
+                  entry.target.classList.add('is-visible');
+                }, idx * 70);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+        );
+
+        items.forEach((el) => observer.observe(el));
+      }
+
+      /* -------------------------------------------------------
+         7. INICIALIZAÇÃO DO BIO SITE
+      ------------------------------------------------------- */
+      function initStudioBioSite() {
+        try {
+          const yearEl = document.getElementById('currentYear');
+          if (yearEl) {
+            yearEl.textContent = String(new Date().getFullYear());
+          }
+
+          const btnInstagram = document.getElementById('btnInstagram');
+          if (btnInstagram) {
+            btnInstagram.href = STUDIO_CONFIG.instagramUrl;
+          }
+
+          const btnOpenMap = document.getElementById('btnOpenMap');
+          if (btnOpenMap) {
+            btnOpenMap.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+              STUDIO_CONFIG.mapQuery
+            )}`;
+          }
+
+          renderServices();
+          renderGallery();
+          bindEvents();
+          initRevealAnimations();
+        } catch (error) {
+          console.error('Erro ao inicializar o Bio Site:', error);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initStudioBioSite);
+      } else {
+        initStudioBioSite();
+      }
+    })();
+  </script>
+</body>
+</html>
